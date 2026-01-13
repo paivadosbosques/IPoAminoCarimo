@@ -1,0 +1,207 @@
+RFC 8675-AC                                      Informational
+IP over Amino Carimo (IPoAC)                     January 2026
+ISSN: 2070-1721
+
+
+                   IP over Amino Carimo (IPoAC)
+
+
+Abstract
+
+   This document describes IP over Amino Carimo (IPoAC), an
+   experimental tunneling mechanism for the transport of Internet
+   Protocol (IP) packets across unreliable or crisis-affected
+   environments. IPoAC is based on operational principles
+   demonstrated during a data center outage involving unauthorized
+   fauna. The protocol emphasizes calm operation, situational
+   awareness, and non-standard mitigation techniques.
+
+
+Status of This Memo
+
+   This memo provides information for the Internet community. It
+   does not specify an Internet standard of any kind. Distribution
+   of this memo is unlimited.
+
+
+Copyright Notice
+
+   Copyright (c) 2026 IETF Trust and the persons identified as the
+   document authors. All rights reserved.
+
+
+1.  Introduction
+
+   Modern VPN protocols are designed to operate under predictable
+   failure models. In contrast, certain operational environments
+   involve unexpected physical interference, time pressure, and
+   limited access control. In such scenarios, traditional escalation
+   paths may be ineffective or counterproductive.
+
+   IP over Amino Carimo (IPoAC) documents an observed methodology for
+   restoring network functionality during a data center incident
+   involving a non-human intruder. The protocol codifies a set of
+   behaviors and packet encapsulation techniques that prioritize
+   operator composure and controlled de-escalation.
+
+
+2.  Terminology
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY",
+   and "OPTIONAL" in this document are to be interpreted as described
+   in RFC 2119.
+
+   Additional terms used in this document:
+
+   Amino Event
+      An operational incident resolved through unconventional but
+      effective procedures.
+
+   Carimo Mode
+      A state in which the operator maintains calm despite adverse
+      conditions.
+
+   Banana Handshake
+      The initial trust establishment procedure.
+
+   Monkey-in-the-Middle (MitM)
+      An entity capable of physically interfering with network
+      infrastructure.
+
+
+3.  Protocol Overview
+
+   IPoAC enables the encapsulation of IP packets within a lightweight
+   framing structure referred to as a Carimo Frame. These frames may
+   be transported over any available underlying medium, including
+   existing IP networks, management channels, or ad hoc communication
+   paths.
+
+   The protocol assumes that the operator remains physically present
+   and capable of non-network intervention.
+
+
+4.  Carimo Frame Format
+
+   Each IPoAC packet consists of the following components:
+
+   Calm Indicator
+      A single-octet field representing the operator's composure
+      state.
+
+   Banana Length
+      Length of the Banana Payload field.
+
+   Banana Payload
+      Opaque data used during connection establishment.
+
+   Encapsulated IP Packet
+      An IPv4 or IPv6 packet.
+
+   Shrug Checksum
+      A best-effort integrity indicator.
+
+   The exact encoding of the Shrug Checksum is implementation-
+   specific.
+
+
+5.  Connection Establishment
+
+5.1.  Banana Handshake Procedure
+
+   Connection establishment in IPoAC relies on a Banana Handshake.
+   The procedure is as follows:
+
+   1.  The initiating endpoint transmits a Carimo Frame containing a
+       Banana Payload.
+
+   2.  The responding endpoint acknowledges receipt of the Banana
+       Payload.
+
+   3.  Any interfering entities vacate restricted infrastructure
+       areas.
+
+   4.  The tunnel state transitions to ESTABLISHED.
+
+   Endpoints MUST NOT transmit user traffic prior to successful
+   completion of the Banana Handshake.
+
+
+6.  Data Transmission
+
+   Once the tunnel is established, encapsulated IP packets MAY be
+   transmitted bidirectionally. Implementations SHOULD continue to
+   monitor Calm Indicator values and suspend transmission if
+   composure degrades.
+
+
+7.  Error Handling
+
+   If an error condition is detected, implementations SHOULD:
+
+   -  Pause packet transmission
+   -  Re-evaluate physical surroundings
+   -  Restore Carimo Mode before resuming operation
+
+   Repeated errors MAY indicate insufficient Banana Payload
+   allocation.
+
+
+8.  Security Considerations
+
+   IPoAC does not provide cryptographic confidentiality, integrity,
+   or authentication. Instead, it relies on psychological and
+   situational security properties, including:
+
+   -  Low likelihood of targeted attacks
+   -  Operator presence
+   -  Unpredictability of deployment
+
+   IPoAC MUST NOT be used in environments requiring formal compliance
+   or auditability.
+
+
+9.  Monkey-in-the-Middle Attacks
+
+   Monkey-in-the-Middle (MitM) attacks involve physical interception
+   of network components. Such attacks are mitigated through
+   distraction techniques and controlled access restoration.
+
+   Detection of MitM conditions SHOULD trigger immediate execution of
+   the Banana Handshake.
+
+
+10.  Performance Considerations
+
+   Performance characteristics of IPoAC are highly variable and
+   depend on environmental factors, including:
+
+   -  Operator stress levels
+   -  Ripeness of Banana Payloads
+   -  Duration of interference events
+
+
+11.  IANA Considerations
+
+   This document requests no actions from IANA.
+
+
+12.  Acknowledgements
+
+   The authors acknowledge the practical demonstration of calm-driven
+   incident resolution by Amino Carimo and the inadvertent stress
+   testing performed by an unidentified primate.
+
+
+13.  References
+
+13.1.  Normative References
+
+   RFC 2119, "Key words for use in RFCs to Indicate Requirement
+   Levels"
+
+
+13.2.  Informative References
+
+   None
